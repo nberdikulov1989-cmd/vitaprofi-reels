@@ -145,5 +145,11 @@
   "slot": "am",
   "topic": "expiry",
   "sku": "VP-003"
+ },
+ {
+  "date": "2026-11-29",
+  "slot": "pm",
+  "topic": "forms",
+  "sku": "VP-004"
  }
 ]
