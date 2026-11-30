@@ -151,5 +151,11 @@
   "slot": "pm",
   "topic": "forms",
   "sku": "VP-004"
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "am",
+  "topic": "timing",
+  "sku": "VP-006"
  }
 ]
