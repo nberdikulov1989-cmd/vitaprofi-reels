@@ -157,5 +157,11 @@
   "slot": "am",
   "topic": "timing",
   "sku": "VP-006"
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "pm",
+  "topic": "sport",
+  "sku": "VP-007"
  }
 ]
