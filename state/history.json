@@ -163,5 +163,11 @@
   "slot": "pm",
   "topic": "sport",
   "sku": "VP-007"
+ },
+ {
+  "date": "2026-12-01",
+  "slot": "am",
+  "topic": "vegan",
+  "sku": "VP-008"
  }
 ]
