@@ -169,5 +169,11 @@
   "slot": "am",
   "topic": "vegan",
   "sku": "VP-008"
+ },
+ {
+  "date": "2026-12-01",
+  "slot": "pm",
+  "topic": "zinc",
+  "sku": "VP-010"
  }
 ]
