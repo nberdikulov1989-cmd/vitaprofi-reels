@@ -175,5 +175,11 @@
   "slot": "pm",
   "topic": "zinc",
   "sku": "VP-010"
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "am",
+  "topic": "calcium",
+  "sku": "VP-012"
  }
 ]
