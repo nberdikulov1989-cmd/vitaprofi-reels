@@ -2,10 +2,11 @@
 """Build the two daily VitaProfi Reels: one vitamin-education video and one
 in-stock product video, plus Uzbek captions.
 
-Usage: python3 tools/daily.py [--slot am|md|pm|exN] [--kids] [YYYY-MM-DD]
+Usage: python3 tools/daily.py [--slot am|am2|md|pm|pm2|exN] [--kids] [YYYY-MM-DD]
   --slot am:           morning post (08:00), files named <date>-am-...
   --slot md:           midday post (14:00), files named <date>-md-...
   --slot pm (default): evening post (20:00), files named <date>-...
+  --slot am2 / pm2:    second pair of the morning / evening run (<date>-am2-..., <date>-pm2-...)
   --slot ex1, ex2...:  extra on-demand posts, files named <date>-exN-...
   --kids:              pick a children's product and a children's topic
 Each video gets a visual theme (tools/make_video.py THEMES), rotated so that
@@ -59,7 +60,7 @@ def exp_text(exp):  # "2027-02" -> "2027-yil fevral"
     return f"{y}-yil {MONTHS[int(m) - 1]}"
 
 
-SLOTS = ("am", "md", "pm")  # posting order within a day
+SLOTS = ("am", "am2", "md", "pm", "pm2")  # posting order within a day
 THEME_FAMILIES = {
     "adult": ["fresh", "ocean", "sunset", "lavender", "citrus", "mint"],
     "kids": ["kids_candy", "kids_sky", "kids_jungle"],
@@ -220,7 +221,7 @@ def main():
     if kids:
         args.remove("--kids")
     if slot not in SLOTS and not re.fullmatch(r"ex\d+", slot):
-        raise SystemExit("--slot must be am, md, pm or exN")
+        raise SystemExit("--slot must be am, am2, md, pm, pm2 or exN")
     today = dt.date.fromisoformat(args[0]) if args else dt.datetime.now(tz).date()
     d = today.isoformat()
     key = d if slot == "pm" else f"{d}-{slot}"  # file-name stem
