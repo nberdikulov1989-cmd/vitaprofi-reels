@@ -181,5 +181,11 @@
   "slot": "am",
   "topic": "calcium",
   "sku": "VP-012"
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "am",
+  "topic": "timing",
+  "sku": "VP-016"
  }
 ]
