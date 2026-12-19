@@ -201,5 +201,21 @@
   "sku": "VP-020",
   "theme_v": "kids_jungle",
   "theme_p": "kids_candy"
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "ex2",
+  "topic": "vitc_food",
+  "sku": "VP-022",
+  "theme_v": "ocean",
+  "theme_p": "kids_sky"
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "ex3",
+  "topic": "kids_multi",
+  "sku": "VP-023",
+  "theme_v": "kids_candy",
+  "theme_p": "baby_blush"
  }
 ]
