@@ -217,5 +217,21 @@
   "sku": "VP-023",
   "theme_v": "kids_candy",
   "theme_p": "baby_blush"
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "pm",
+  "topic": "b12",
+  "sku": "VP-031",
+  "theme_v": "fresh",
+  "theme_p": "sunset"
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "pm2",
+  "topic": "bcomplex",
+  "sku": "VP-032",
+  "theme_v": "citrus",
+  "theme_p": "kids_jungle"
  }
 ]
