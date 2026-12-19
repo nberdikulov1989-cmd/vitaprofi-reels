@@ -2,10 +2,15 @@
 """Build the two daily VitaProfi Reels: one vitamin-education video and one
 in-stock product video, plus Uzbek captions.
 
-Usage: python3 tools/daily.py [--slot am|md|pm] [YYYY-MM-DD]
+Usage: python3 tools/daily.py [--slot am|md|pm|exN] [--kids] [YYYY-MM-DD]
   --slot am:           morning post (08:00), files named <date>-am-...
   --slot md:           midday post (14:00), files named <date>-md-...
   --slot pm (default): evening post (20:00), files named <date>-...
+  --slot ex1, ex2...:  extra on-demand posts, files named <date>-exN-...
+  --kids:              pick a children's product and a children's topic
+Each video gets a visual theme (tools/make_video.py THEMES), rotated so that
+recent videos never share a look; children's products/topics use the
+kids (3-12) or baby (0-3) theme families.
 Outputs:
   videos/<date>[-am|-md]-vitamin.mp4, videos/<date>[-am|-md]-product.mp4
   posts/<date>[-am|-md].json   (captions, video URLs, chosen topic/product)
@@ -14,6 +19,8 @@ Outputs:
 import datetime as dt
 import json
 import os
+import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -53,10 +60,45 @@ def exp_text(exp):  # "2027-02" -> "2027-yil fevral"
 
 
 SLOTS = ("am", "md", "pm")  # posting order within a day
+THEME_FAMILIES = {
+    "adult": ["fresh", "ocean", "sunset", "lavender", "citrus", "mint"],
+    "kids": ["kids_candy", "kids_sky", "kids_jungle"],
+    "baby": ["baby_cloud", "baby_blush"],
+}
 
 
-def pick_topic(topics, history, day_index):
+def is_kids(p):
+    return "kids" in p.get("ages", [])
+
+
+def age_family(age_text):
+    """'0+ (tug'ilgandan)', '1 oy+', '3 oy – 5 yosh' -> baby; '3–12 yosh' -> kids."""
+    a = (age_text or "").lower()
+    first = re.search(r"\d+", a)
+    if " oy" in a.split("–")[0].split("-")[0] or (first and int(first.group()) < 3):
+        return "baby"
+    return "kids"
+
+
+def pick_theme(family, history, seed):
+    recent = []
+    for h in reversed(history):
+        recent += [h.get("theme_v"), h.get("theme_p")]
+    pool = THEME_FAMILIES[family]
+    rnd = random.Random(seed)
+    # prefer themes not used recently; otherwise the least recently used one
+    fresh = [t for t in pool if t not in recent]
+    if fresh:
+        return rnd.choice(fresh)
+    return max(pool, key=lambda t: recent.index(t))
+
+
+def pick_topic(topics, history, day_index, kids=False):
     used = [h["topic"] for h in history]
+    if kids:
+        kt = [t for t in topics if t["id"].startswith("kids_")]
+        last = {h["topic"]: i for i, h in enumerate(history)}
+        return min(kt, key=lambda t: last.get(t["id"], -1))
     # first topic never used yet, in list order; once all used, cycle by day
     for t in topics:
         if t["id"] not in used:
@@ -64,7 +106,7 @@ def pick_topic(topics, history, day_index):
     return topics[day_index % len(topics)]
 
 
-def pick_product(products, history, today):
+def pick_product(products, history, today, kids=False):
     cutoff = (today - dt.timedelta(days=PRODUCT_REPEAT_DAYS)).isoformat()
     recent = {h["sku"] for h in history if h["date"] >= cutoff}
     last_used = {}
@@ -76,6 +118,8 @@ def pick_product(products, history, today):
         live = [b for b in p.get("batches", []) if b["qty"] > 0 and b["exp"] > ym]
         if p.get("stock", 0) <= 0 or not live:
             continue
+        if kids and not is_kids(p):
+            continue
         cands.append((p["sku"] in recent, last_used.get(p["sku"], ""), -p.get("maxDisc", 0), p["id"], p, live))
     if not cands:
         raise SystemExit("No in-stock product available")
@@ -84,8 +128,8 @@ def pick_product(products, history, today):
     return p, live
 
 
-def topic_spec(t):
-    return {"scenes": [
+def topic_spec(t, theme):
+    return {"theme": theme, "scenes": [
         {"type": "title", "dur": 3.0, "kicker": t["kicker"], "title": t["title"], "sub": t["sub"]},
         {"type": "bullets", "dur": 5.0, "title": "Bilib qo'ying", "items": t["facts"]},
         {"type": "bullets", "dur": 4.0, "title": "Esda tuting", "items": [
@@ -111,16 +155,17 @@ def product_view(p, live):
     }
 
 
-def product_spec(p, v, image_path):
+def product_spec(p, v, image_path, theme):
     discounted = v["sale"] < v["price"]
     notes = [f"so'm · omborda {v['qty']} quti", f"Yaroqlilik muddati: {exp_text(v['exp'])}"]
     if discounted and "expiry" in v["reasons"]:
         notes.append("Chegirma muddat yaqinligi uchun berilgan")
     elif discounted:
         notes.append("Ko'p qoldiq uchun chegirma")
-    return {"scenes": [
-        {"type": "title", "dur": 3.0, "kicker": "Omborda bor", "title": f"{v['who']}: {v['label']}",
-         "sub": f"{p['origin']}dan, asl mahsulot"},
+    return {"theme": theme, "scenes": [
+        {"type": "title", "dur": 3.5 if is_kids(p) else 3.0, "kicker": "Omborda bor",
+         "title": f"{v['who']}: {v['label']}", "sub": f"{p['origin']}dan, asl mahsulot",
+         "age": p.get("age") if is_kids(p) else None},
         {"type": "product", "dur": 4.0, "image": image_path,
          "badge": f"-{v['disc']}%" if discounted else None,
          "title": p["name"], "sub": f"{p['pack']} · {p['brand']}"},
@@ -149,7 +194,8 @@ def product_caption(p, v):
     label_tag = "".join(ch for ch in v["label"].lower() if ch.isalnum())
     tags = " ".join(f"#{x}" for x in ["vitaprofi", brand_tag, label_tag, "chegirma" if discounted else "yangi",
                                       "vitaminlar", "toshkent", "ozbekiston"])
-    return (f"🛍 Omborda bor: {p['name']}\n{p['pack']} · {p['origin']}\n\n{p['desc']['uz']}\n\n{price}\n"
+    age = f"👶 Yoshi: {p['age']}\n" if is_kids(p) and p.get("age") else ""
+    return (f"🛍 Omborda bor: {p['name']}\n{p['pack']} · {p['origin']}\n{age}\n{p['desc']['uz']}\n\n{price}\n"
             f"📦 Omborda: {v['qty']} quti\n📅 Yaroqlilik muddati: {exp_text(v['exp'])}{why}\n\n"
             f"🛒 Buyurtma: Telegram @vitaprofiuz yoki vitaprofi.uz\n🚚 O'zbekiston bo'ylab yetkazib beramiz\n\n"
             f"{v['disclaimer']}\n\n{tags}")
@@ -170,8 +216,11 @@ def main():
         i = args.index("--slot")
         slot = args[i + 1]
         del args[i:i + 2]
-    if slot not in SLOTS:
-        raise SystemExit("--slot must be am, md or pm")
+    kids = "--kids" in args
+    if kids:
+        args.remove("--kids")
+    if slot not in SLOTS and not re.fullmatch(r"ex\d+", slot):
+        raise SystemExit("--slot must be am, md, pm or exN")
     today = dt.date.fromisoformat(args[0]) if args else dt.datetime.now(tz).date()
     d = today.isoformat()
     key = d if slot == "pm" else f"{d}-{slot}"  # file-name stem
@@ -181,8 +230,13 @@ def main():
     history = [h for h in load(hist_path, [])
                if not (h["date"] == d and h.get("slot", "pm") == slot)]  # re-runs replace the slot
 
-    topic = pick_topic(topics, history, today.toordinal() * len(SLOTS) + SLOTS.index(slot))
-    prod, live = pick_product(catalog["products"], history, today)
+    slot_idx = SLOTS.index(slot) if slot in SLOTS else len(SLOTS) + int(slot[2:])
+    topic = pick_topic(topics, history, today.toordinal() * len(SLOTS) + slot_idx, kids)
+    prod, live = pick_product(catalog["products"], history, today, kids)
+    fam_v = "kids" if topic["id"].startswith("kids_") else "adult"
+    fam_p = age_family(prod.get("age")) if is_kids(prod) else "adult"
+    theme_v = pick_theme(fam_v, history, f"{key}-v")
+    theme_p = pick_theme(fam_p, history + [{"theme_v": theme_v}], f"{key}-p")
     view = product_view(prod, live)
     image = os.path.join(ROOT, "images", f"{prod['img'].split('/')[-1].split('.')[0]}.jpg")
 
@@ -190,23 +244,25 @@ def main():
     os.makedirs(os.path.join(ROOT, "posts"), exist_ok=True)
     vid_v = f"videos/{key}-vitamin.mp4"
     vid_p = f"videos/{key}-product.mp4"
-    render(topic_spec(topic), os.path.join(ROOT, vid_v))
-    render(product_spec(prod, view, image), os.path.join(ROOT, vid_p))
+    render(topic_spec(topic, theme_v), os.path.join(ROOT, vid_v))
+    render(product_spec(prod, view, image, theme_p), os.path.join(ROOT, vid_p))
 
     post = {
         "date": d, "slot": slot, "catalog_fetched": catalog.get("fetched"),
-        "vitamin": {"topic": topic["id"], "video": vid_v, "pages_url": f"{PAGES_BASE}/{vid_v}",
+        "vitamin": {"topic": topic["id"], "theme": theme_v, "video": vid_v, "pages_url": f"{PAGES_BASE}/{vid_v}",
                     "raw_url": f"{RAW_BASE}/{vid_v}", "thumb_offset": 2500, "caption": topic_caption(topic)},
-        "product": {"sku": prod["sku"], "name": prod["name"], "video": vid_p,
+        "product": {"sku": prod["sku"], "name": prod["name"], "theme": theme_p, "video": vid_p,
                     "pages_url": f"{PAGES_BASE}/{vid_p}", "raw_url": f"{RAW_BASE}/{vid_p}",
                     "thumb_offset": 5500, "caption": product_caption(prod, view)},
         "status": "awaiting_approval",
     }
     json.dump(post, open(os.path.join(ROOT, "posts", f"{key}.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    history.append({"date": d, "slot": slot, "topic": topic["id"], "sku": prod["sku"]})
+    history.append({"date": d, "slot": slot, "topic": topic["id"], "sku": prod["sku"],
+                    "theme_v": theme_v, "theme_p": theme_p})
     json.dump(history, open(hist_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(json.dumps({"date": d, "slot": slot, "topic": topic["id"], "sku": prod["sku"], "name": prod["name"]},
+    print(json.dumps({"date": d, "slot": slot, "topic": topic["id"], "sku": prod["sku"], "name": prod["name"],
+                      "theme_v": theme_v, "theme_p": theme_p},
                      ensure_ascii=False))
 
 

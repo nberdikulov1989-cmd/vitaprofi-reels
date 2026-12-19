@@ -193,5 +193,13 @@
   "slot": "md",
   "topic": "sport",
   "sku": "VP-019"
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "ex1",
+  "topic": "kids_vitd",
+  "sku": "VP-020",
+  "theme_v": "kids_jungle",
+  "theme_p": "kids_candy"
  }
 ]
