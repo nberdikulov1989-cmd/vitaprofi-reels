@@ -249,5 +249,21 @@
   "sku": "VP-038",
   "theme_v": "lavender",
   "theme_p": "ocean"
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "pm",
+  "topic": "vitk",
+  "sku": "VP-039",
+  "theme_v": "sunset",
+  "theme_p": "fresh"
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "pm2",
+  "topic": "probiotic",
+  "sku": "VP-040",
+  "theme_v": "citrus",
+  "theme_p": "mint"
  }
 ]
