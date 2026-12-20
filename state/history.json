@@ -233,5 +233,21 @@
   "sku": "VP-032",
   "theme_v": "citrus",
   "theme_p": "kids_jungle"
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "am",
+  "topic": "folic",
+  "sku": "VP-034",
+  "theme_v": "mint",
+  "theme_p": "baby_cloud"
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "am2",
+  "topic": "vita",
+  "sku": "VP-038",
+  "theme_v": "lavender",
+  "theme_p": "ocean"
  }
 ]
