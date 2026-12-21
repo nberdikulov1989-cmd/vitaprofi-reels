@@ -265,5 +265,21 @@
   "sku": "VP-040",
   "theme_v": "citrus",
   "theme_p": "mint"
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "am",
+  "topic": "collagen",
+  "sku": "VP-041",
+  "theme_v": "ocean",
+  "theme_p": "lavender"
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "am2",
+  "topic": "biotin",
+  "sku": "VP-042",
+  "theme_v": "fresh",
+  "theme_p": "sunset"
  }
 ]
