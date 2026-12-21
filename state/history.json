@@ -281,5 +281,21 @@
   "sku": "VP-042",
   "theme_v": "fresh",
   "theme_p": "sunset"
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "pm",
+  "topic": "kids_multi",
+  "sku": "VP-043",
+  "theme_v": "kids_sky",
+  "theme_p": "mint"
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "pm2",
+  "topic": "multi",
+  "sku": "VP-044",
+  "theme_v": "citrus",
+  "theme_p": "lavender"
  }
 ]
