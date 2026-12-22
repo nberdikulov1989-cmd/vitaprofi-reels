@@ -313,5 +313,21 @@
   "sku": "VP-046",
   "theme_v": "fresh",
   "theme_p": "mint"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "pm",
+  "topic": "winter_immunity",
+  "sku": "VP-048",
+  "theme_v": "lavender",
+  "theme_p": "citrus"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "pm2",
+  "topic": "storage",
+  "sku": "VP-050",
+  "theme_v": "sunset",
+  "theme_p": "ocean"
  }
 ]
