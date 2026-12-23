@@ -329,5 +329,21 @@
   "sku": "VP-050",
   "theme_v": "sunset",
   "theme_p": "ocean"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "am",
+  "topic": "expiry",
+  "sku": "VP-052",
+  "theme_v": "mint",
+  "theme_p": "fresh"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "am2",
+  "topic": "forms",
+  "sku": "VP-053",
+  "theme_v": "citrus",
+  "theme_p": "lavender"
  }
 ]
