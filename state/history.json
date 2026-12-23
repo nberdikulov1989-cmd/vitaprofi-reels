@@ -345,5 +345,21 @@
   "sku": "VP-053",
   "theme_v": "citrus",
   "theme_p": "lavender"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "pm",
+  "topic": "sport",
+  "sku": "VP-054",
+  "theme_v": "ocean",
+  "theme_p": "sunset"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "pm2",
+  "topic": "vegan",
+  "sku": "VP-025",
+  "theme_v": "fresh",
+  "theme_p": "baby_blush"
  }
 ]
