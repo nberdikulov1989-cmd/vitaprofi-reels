@@ -377,5 +377,21 @@
   "sku": "VP-029",
   "theme_v": "lavender",
   "theme_p": "kids_candy"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "pm",
+  "topic": "magnesium",
+  "sku": "VP-047",
+  "theme_v": "citrus",
+  "theme_p": "sunset"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "pm2",
+  "topic": "iron",
+  "sku": "VP-049",
+  "theme_v": "ocean",
+  "theme_p": "fresh"
  }
 ]
