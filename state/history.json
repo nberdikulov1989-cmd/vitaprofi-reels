@@ -361,5 +361,21 @@
   "sku": "VP-025",
   "theme_v": "fresh",
   "theme_p": "baby_blush"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "am",
+  "topic": "vitd",
+  "sku": "VP-026",
+  "theme_v": "mint",
+  "theme_p": "baby_cloud"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "am2",
+  "topic": "vitc",
+  "sku": "VP-029",
+  "theme_v": "lavender",
+  "theme_p": "kids_candy"
  }
 ]
