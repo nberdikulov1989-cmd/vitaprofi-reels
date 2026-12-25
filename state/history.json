@@ -409,5 +409,21 @@
   "sku": "VP-011",
   "theme_v": "sunset",
   "theme_p": "citrus"
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "pm",
+  "topic": "b12",
+  "sku": "VP-033",
+  "theme_v": "fresh",
+  "theme_p": "baby_blush"
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "pm2",
+  "topic": "bcomplex",
+  "sku": "VP-009",
+  "theme_v": "ocean",
+  "theme_p": "lavender"
  }
 ]
