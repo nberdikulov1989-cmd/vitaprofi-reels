@@ -393,5 +393,21 @@
   "sku": "VP-049",
   "theme_v": "ocean",
   "theme_p": "fresh"
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "am",
+  "topic": "zinc",
+  "sku": "VP-005",
+  "theme_v": "mint",
+  "theme_p": "lavender"
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "am2",
+  "topic": "calcium",
+  "sku": "VP-011",
+  "theme_v": "sunset",
+  "theme_p": "citrus"
  }
 ]
