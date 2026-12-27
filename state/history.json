@@ -457,5 +457,21 @@
   "sku": "VP-021",
   "theme_v": "ocean",
   "theme_p": "kids_jungle"
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "am",
+  "topic": "collagen",
+  "sku": "VP-017",
+  "theme_v": "citrus",
+  "theme_p": "mint"
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "am2",
+  "topic": "biotin",
+  "sku": "VP-030",
+  "theme_v": "sunset",
+  "theme_p": "lavender"
  }
 ]
