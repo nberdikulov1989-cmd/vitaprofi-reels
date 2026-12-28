@@ -489,5 +489,21 @@
   "sku": "VP-028",
   "theme_v": "ocean",
   "theme_p": "kids_candy"
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "am",
+  "topic": "selenium",
+  "sku": "VP-036",
+  "theme_v": "mint",
+  "theme_p": "citrus"
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "am2",
+  "topic": "iodine",
+  "sku": "VP-002",
+  "theme_v": "lavender",
+  "theme_p": "sunset"
  }
 ]
