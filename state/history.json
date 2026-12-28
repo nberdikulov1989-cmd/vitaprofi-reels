@@ -505,5 +505,21 @@
   "sku": "VP-002",
   "theme_v": "lavender",
   "theme_p": "sunset"
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "pm",
+  "topic": "winter_immunity",
+  "sku": "VP-015",
+  "theme_v": "fresh",
+  "theme_p": "ocean"
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "pm2",
+  "topic": "storage",
+  "sku": "VP-018",
+  "theme_v": "citrus",
+  "theme_p": "baby_blush"
  }
 ]
