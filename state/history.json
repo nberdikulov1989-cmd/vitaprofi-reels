@@ -537,5 +537,21 @@
   "sku": "VP-035",
   "theme_v": "sunset",
   "theme_p": "lavender"
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "pm",
+  "topic": "sport",
+  "sku": "VP-037",
+  "theme_v": "ocean",
+  "theme_p": "baby_cloud"
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "pm2",
+  "topic": "vegan",
+  "sku": "VP-001",
+  "theme_v": "fresh",
+  "theme_p": "citrus"
  }
 ]
