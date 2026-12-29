@@ -521,5 +521,21 @@
   "sku": "VP-018",
   "theme_v": "citrus",
   "theme_p": "baby_blush"
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "am",
+  "topic": "expiry",
+  "sku": "VP-024",
+  "theme_v": "mint",
+  "theme_p": "kids_jungle"
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "am2",
+  "topic": "forms",
+  "sku": "VP-035",
+  "theme_v": "sunset",
+  "theme_p": "lavender"
  }
 ]
