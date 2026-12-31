@@ -601,5 +601,21 @@
   "sku": "VP-010",
   "theme_v": "fresh",
   "theme_p": "citrus"
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "pm",
+  "topic": "b12",
+  "sku": "VP-012",
+  "theme_v": "mint",
+  "theme_p": "lavender"
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "pm2",
+  "topic": "bcomplex",
+  "sku": "VP-016",
+  "theme_v": "sunset",
+  "theme_p": "ocean"
  }
 ]
