@@ -1,25 +1,28 @@
 {
- "date": "2026-12-31",
- "slot": "pm",
- "catalog_fetched": "2026-11-07T10:30:35.805Z",
- "vitamin": {
-  "topic": "b12",
-  "theme": "mint",
-  "video": "videos/2026-12-31-vitamin.mp4",
-  "pages_url": "https://nberdikulov1989-cmd.github.io/vitaprofi-reels/videos/2026-12-31-vitamin.mp4",
-  "raw_url": "https://raw.githubusercontent.com/nberdikulov1989-cmd/vitaprofi-reels/main/videos/2026-12-31-vitamin.mp4",
-  "thumb_offset": 2500,
-  "caption": "💡 B12 vitamini kimga ayniqsa kerak?\n\n✅ Charchoq va holsizlikni kamaytirishga hissa qo'shadi\n✅ Qizil qon hujayralari hosil bo'lishida ishtirok etadi\n✅ Asosan hayvon mahsulotlarida bor: go'sht, baliq, tuxum, sut\n\n⚠️ Vegetarian va veganlar B12 ni boyitilgan mahsulot yoki qo'shimchadan olishni o'ylab ko'rishlari mumkin. Dozani qadoqdagi ko'rsatmaga qarab tanlang. Homilador, emizikli yoki dori qabul qilayotgan bo'lsangiz, avval shifokor bilan maslahatlashing.\n\nSavollar bo'lsa — Telegram: @vitaprofiuz\n🌐 vitaprofi.uz\n\nBiologik faol qo'shimcha. Dori vositasi emas.\n\n#vitaprofi #b12 #vegetarian #energiya #vitaminlar #sogliq #toshkent #ozbekiston"
- },
- "product": {
-  "sku": "VP-012",
-  "name": "Holland & Barrett Zinc 15mg",
-  "theme": "lavender",
-  "video": "videos/2026-12-31-product.mp4",
-  "pages_url": "https://nberdikulov1989-cmd.github.io/vitaprofi-reels/videos/2026-12-31-product.mp4",
-  "raw_url": "https://raw.githubusercontent.com/nberdikulov1989-cmd/vitaprofi-reels/main/videos/2026-12-31-product.mp4",
-  "thumb_offset": 5500,
-  "caption": "🛍 Omborda bor: Holland & Barrett Zinc 15mg\n60 tabletka · Buyuk Britaniya\n\nYuqori dozali rux (15 mg). Rux immun tizimining normal ishlashiga hissa qo'shadi. Vegan.\n\n💰 Narxi: 100 000 so'm\n📦 Omborda: 1 quti\n📅 Yaroqlilik muddati: 2029-yil aprel\n\n🛒 Buyurtma: Telegram @vitaprofiuz yoki vitaprofi.uz\n🚚 O'zbekiston bo'ylab yetkazib beramiz\n\nBiologik faol qo'shimcha, dori vositasi emas. Qadoqdagi ko'rsatmaga amal qiling.\n\n#vitaprofi #hollandbarrett #rux #yangi #vitaminlar #toshkent #ozbekiston"
- },
- "status": "awaiting_approval"
+  "date": "2026-12-31",
+  "slot": "pm",
+  "catalog_fetched": "2026-11-07T10:30:35.805Z",
+  "vitamin": {
+    "topic": "b12",
+    "theme": "mint",
+    "video": "videos/2026-12-31-vitamin.mp4",
+    "pages_url": "https://nberdikulov1989-cmd.github.io/vitaprofi-reels/videos/2026-12-31-vitamin.mp4",
+    "raw_url": "https://raw.githubusercontent.com/nberdikulov1989-cmd/vitaprofi-reels/main/videos/2026-12-31-vitamin.mp4",
+    "thumb_offset": 2500,
+    "caption": "💡 B12 vitamini kimga ayniqsa kerak?\n\n✅ Charchoq va holsizlikni kamaytirishga hissa qo'shadi\n✅ Qizil qon hujayralari hosil bo'lishida ishtirok etadi\n✅ Asosan hayvon mahsulotlarida bor: go'sht, baliq, tuxum, sut\n\n⚠️ Vegetarian va veganlar B12 ni boyitilgan mahsulot yoki qo'shimchadan olishni o'ylab ko'rishlari mumkin. Dozani qadoqdagi ko'rsatmaga qarab tanlang. Homilador, emizikli yoki dori qabul qilayotgan bo'lsangiz, avval shifokor bilan maslahatlashing.\n\nSavollar bo'lsa — Telegram: @vitaprofiuz\n🌐 vitaprofi.uz\n\nBiologik faol qo'shimcha. Dori vositasi emas.\n\n#vitaprofi #b12 #vegetarian #energiya #vitaminlar #sogliq #toshkent #ozbekiston",
+    "media_id": "18102447413135406"
+  },
+  "product": {
+    "sku": "VP-012",
+    "name": "Holland & Barrett Zinc 15mg",
+    "theme": "lavender",
+    "video": "videos/2026-12-31-product.mp4",
+    "pages_url": "https://nberdikulov1989-cmd.github.io/vitaprofi-reels/videos/2026-12-31-product.mp4",
+    "raw_url": "https://raw.githubusercontent.com/nberdikulov1989-cmd/vitaprofi-reels/main/videos/2026-12-31-product.mp4",
+    "thumb_offset": 5500,
+    "caption": "🛍 Omborda bor: Holland & Barrett Zinc 15mg\n60 tabletka · Buyuk Britaniya\n\nYuqori dozali rux (15 mg). Rux immun tizimining normal ishlashiga hissa qo'shadi. Vegan.\n\n💰 Narxi: 100 000 so'm\n📦 Omborda: 1 quti\n📅 Yaroqlilik muddati: 2029-yil aprel\n\n🛒 Buyurtma: Telegram @vitaprofiuz yoki vitaprofi.uz\n🚚 O'zbekiston bo'ylab yetkazib beramiz\n\nBiologik faol qo'shimcha, dori vositasi emas. Qadoqdagi ko'rsatmaga amal qiling.\n\n#vitaprofi #hollandbarrett #rux #yangi #vitaminlar #toshkent #ozbekiston",
+    "media_id": "18090805811327890"
+  },
+  "status": "posted",
+  "posted_at": "2026-12-31T18:05:05+05:00"
 }
