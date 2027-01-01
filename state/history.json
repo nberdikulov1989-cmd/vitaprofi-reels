@@ -617,5 +617,21 @@
   "sku": "VP-016",
   "theme_v": "sunset",
   "theme_p": "ocean"
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "am",
+  "topic": "folic",
+  "sku": "VP-019",
+  "theme_v": "citrus",
+  "theme_p": "fresh"
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "am2",
+  "topic": "vita",
+  "sku": "VP-020",
+  "theme_v": "lavender",
+  "theme_p": "kids_sky"
  }
 ]
